@@ -20,7 +20,6 @@ export default function RoomsPage() {
           New room
         </button>
       </div>
-      <div className="section-caption" style={{ marginTop: 6 }}>Rooms are created once, then assigned to departures as needed.</div>
       <table>
         <thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Base price</th><th style={{ textAlign: 'right' }}></th></tr></thead>
         <tbody>
@@ -32,9 +31,8 @@ export default function RoomsPage() {
       {brand.rooms.length === 0 && <div className="empty">No rooms in the catalog yet.</div>}
 
       <div className="row-between" style={{ marginTop: 34, padding: 0 }}>
-        <div className="section-title" style={{ marginBottom: 0 }}>Generated Room Inventories</div>
+        <div className="section-title" style={{ marginBottom: 0 }}>Room inventory</div>
       </div>
-      <div className="section-caption" style={{ marginTop: 4 }}>Read-only. Manage from each departure's Rooming tab.</div>
       <table>
         <thead><tr><th>Trip</th><th>Departure</th><th>Status</th><th style={{ textAlign: 'right' }}></th></tr></thead>
         <tbody>
