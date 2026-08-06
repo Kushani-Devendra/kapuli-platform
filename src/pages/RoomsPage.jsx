@@ -1,13 +1,27 @@
+import { useState, Fragment } from 'react';
 import { useApp } from '../context/AppContext';
-import { PillBadge } from '../components/ui/Bits';
+import { StatusDot } from '../components/ui/Bits';
 
 export default function RoomsPage() {
   const { brand, activeBrand, setBrands, toast } = useApp();
+  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState(null);
 
   function addRoom() {
     const id = 'pr' + Math.random().toString(36).slice(2, 7);
     setBrands((b) => ({ ...b, [activeBrand]: { ...b[activeBrand], rooms: [...b[activeBrand].rooms, { id, name: 'New room', type: 'single', capacity: 1, basePrice: 0 }] } }));
     toast('Room created');
+  }
+
+  function openEdit(room) {
+    setEditingId(room.id);
+    setForm(room);
+  }
+
+  function save() {
+    setBrands((b) => ({ ...b, [activeBrand]: { ...b[activeBrand], rooms: b[activeBrand].rooms.map((r) => (r.id === form.id ? form : r)) } }));
+    toast('Room saved');
+    setEditingId(null);
   }
 
   return (
@@ -24,7 +38,26 @@ export default function RoomsPage() {
         <thead><tr><th>Room</th><th>Type</th><th>Capacity</th><th>Base price</th><th style={{ textAlign: 'right' }}></th></tr></thead>
         <tbody>
           {brand.rooms.map((r) => (
-            <tr key={r.id}><td>{r.name}</td><td>{r.type}</td><td>{r.capacity}</td><td>${r.basePrice}</td><td style={{ textAlign: 'right' }}><button className="btn-text" onClick={() => toast('Edit room — demo only')}>Edit</button></td></tr>
+            <Fragment key={r.id}>
+              <tr><td>{r.name}</td><td>{r.type}</td><td>{r.capacity}</td><td>${r.basePrice}</td><td style={{ textAlign: 'right' }}><button className="btn-text" onClick={() => openEdit(r)}>{editingId === r.id ? 'Close' : 'Edit'}</button></td></tr>
+              {editingId === r.id && (
+                <tr>
+                  <td colSpan={5} style={{ background: 'var(--gray-50)' }}>
+                    <div className="field-row" style={{ padding: '10px 6px' }}>
+                      <div className="field"><label>Name</label><input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+                      <div className="field"><label>Type</label>
+                        <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+                          <option value="single">Single</option><option value="twin">Twin</option><option value="double">Double</option>
+                        </select>
+                      </div>
+                      <div className="field"><label>Capacity</label><input type="number" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: +e.target.value })} /></div>
+                      <div className="field"><label>Base price</label><input type="number" value={form.basePrice} onChange={(e) => setForm({ ...form, basePrice: +e.target.value })} /></div>
+                    </div>
+                    <div style={{ textAlign: 'right', padding: '0 6px 10px 6px' }}><button className="btn btn-primary btn-sm" onClick={save}>Save</button></div>
+                  </td>
+                </tr>
+              )}
+            </Fragment>
           ))}
         </tbody>
       </table>
@@ -34,12 +67,12 @@ export default function RoomsPage() {
         <div className="section-title" style={{ marginBottom: 0 }}>Room inventory</div>
       </div>
       <table>
-        <thead><tr><th>Trip</th><th>Departure</th><th>Status</th><th style={{ textAlign: 'right' }}></th></tr></thead>
+        <thead><tr><th>Trip</th><th>Departure</th><th>Status</th></tr></thead>
         <tbody>
           {brand.roomInventories.map((ri) => {
             const trip = brand.trips.find((t) => t.id === ri.tripId);
             const dep = trip?.departures.find((d) => d.id === ri.departureId);
-            return <tr key={ri.id}><td>{trip?.name || '—'}</td><td>{dep?.name || '—'}</td><td><PillBadge kind="yes">{ri.status}</PillBadge></td><td style={{ textAlign: 'right' }}><button className="btn-text" onClick={() => toast('View inventory — demo only')}>View</button></td></tr>;
+            return <tr key={ri.id}><td>{trip?.name || '—'}</td><td>{dep?.name || '—'}</td><td><StatusDot status={ri.status === 'published' ? 'active' : 'pending'}>{ri.status}</StatusDot></td></tr>;
           })}
         </tbody>
       </table>
