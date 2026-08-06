@@ -77,7 +77,7 @@ export default function TeamPage() {
         </button>
       </div>
       <div className="section-caption">
-        {loginMethod === 'google' ? 'New members sign in with Google Workspace — no temporary password issued.' : 'New members receive a temporary password and reset it on first login.'}
+        {loginMethod === 'google' ? 'Google sign-in — no password needed' : 'Temporary password, reset on first login'}
       </div>
 
       <table>

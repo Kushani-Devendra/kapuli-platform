@@ -30,7 +30,7 @@ export default function PaymentsPage() {
             <div className="section-title">Stripe integration</div>
             <div className="card">
               <div className="row-between">
-                <div className="row-label"><b>Stripe account</b><span>All booking payments, balance charges and refunds flow through here</span></div>
+                <div className="row-label"><b>Stripe account</b><span>All charges flow through here</span></div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <StatusDot status={brand.stripeConnected ? 'active' : 'deactivated'}>{brand.stripeConnected ? 'Connected' : 'Not connected'}</StatusDot>
                   <button className="btn btn-primary btn-sm" onClick={() => { patchBrand({ stripeConnected: !brand.stripeConnected }); toast(brand.stripeConnected ? 'Stripe disconnected' : 'Stripe connected'); }}>
@@ -45,7 +45,7 @@ export default function PaymentsPage() {
             <div className="section-title">ACH / bank transfer</div>
             <div className="card">
               <div className="row-between">
-                <div className="row-label"><b>Accept ACH payments</b><span>Processed via Stripe/Plaid · appears at Step 3 of guest registration</span></div>
+                <div className="row-label"><b>Accept ACH payments</b><span>Shown at checkout</span></div>
                 <Toggle checked={brand.achEnabled} onChange={(v) => patchBrand({ achEnabled: v })} />
               </div>
             </div>
@@ -57,7 +57,7 @@ export default function PaymentsPage() {
 
             <div className="card">
               <div className="row-between">
-                <div className="row-label"><b>Mailed cheque</b><span>Informational only — the operator records receipt manually</span></div>
+                <div className="row-label"><b>Mailed cheque</b><span>Manually recorded by operator</span></div>
                 <Toggle checked={off.cheque.enabled} onChange={(v) => patchOffline('cheque', { enabled: v })} />
               </div>
               <div className="field-row" style={{ marginTop: 14 }}>
@@ -74,7 +74,7 @@ export default function PaymentsPage() {
 
             <div className="card">
               <div className="row-between">
-                <div className="row-label"><b>Bank wire transfer</b><span>Inline bank details aren't shown — the guest is directed to contact the operator</span></div>
+                <div className="row-label"><b>Bank wire transfer</b><span>Guest contacts operator for details</span></div>
                 <Toggle checked={off.wire.enabled} onChange={(v) => patchOffline('wire', { enabled: v })} />
               </div>
               <div className="field" style={{ marginTop: 14 }}><label>Contact link or email shown to guest</label><input type="text" value={off.wire.contact} onChange={(e) => patchOffline('wire', { contact: e.target.value })} /></div>
@@ -82,7 +82,7 @@ export default function PaymentsPage() {
 
             <div className="card">
               <div className="row-between">
-                <div className="row-label"><b>Interac e-transfer</b><span>Flagged Canada-only by default, not hard-restricted to Canadian brands</span></div>
+                <div className="row-label"><b>Interac e-transfer</b><span>Canada-only by default</span></div>
                 <Toggle checked={off.etransfer.enabled} onChange={(v) => patchOffline('etransfer', { enabled: v })} />
               </div>
               <div className="field-row" style={{ marginTop: 14 }}>

@@ -28,7 +28,7 @@ export default function BookingsPage() {
     <section className="page active">
       <div className="page-eyebrow">{brand.label}</div>
       <h1 className="page-title">Bookings</h1>
-      <div className="section-caption" style={{ marginTop: -14 }}>Every payment and credit for this guest.</div>
+      <div className="section-caption" style={{ marginTop: -14 }}>All bookings for this brand.</div>
 
       <div className="filter-row">
         <SearchPill value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder="Search booking ref or guest" width={260} />

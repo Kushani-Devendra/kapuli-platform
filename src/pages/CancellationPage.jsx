@@ -57,14 +57,14 @@ export default function CancellationPage() {
         <div className="section-title">Payment discounts</div>
         <div className="card">
           <div className="row-between">
-            <div className="row-label"><b>ACH full-balance discount</b><span>Trigger: ACH payment settles · Condition: settled amount equals full outstanding balance</span></div>
+            <div className="row-label"><b>ACH full-balance discount</b><span>Full balance paid via ACH</span></div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div className="suffix-input" style={{ width: 110 }}><span className="suffix-tag" style={{ borderRight: 'none', borderRadius: 'var(--radius-sm) 0 0 var(--radius-sm)', borderLeft: '1px solid var(--gray-200)' }}>$</span><input type="number" min="0" style={{ borderRadius: '0 var(--radius-sm) var(--radius-sm) 0', borderLeft: 'none' }} value={brand.achDiscount.amount} onChange={(e) => patchAch({ amount: +e.target.value })} /></div>
               <Toggle checked={brand.achDiscount.enabled} onChange={(v) => patchAch({ enabled: v })} />
             </div>
           </div>
         </div>
-        <div className="section-caption">Applied instantly at checkout — not added to credit balance</div>
+        <div className="section-caption">Applied at checkout, not added to balance</div>
       </div>
     </section>
   );

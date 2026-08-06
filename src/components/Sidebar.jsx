@@ -85,7 +85,7 @@ export default function Sidebar({ mobileOpen }) {
         </div>
 
         <div className="nav-group">
-          <div className="nav-group-label">{brandShort} · Pre-Trip Requirements</div>
+          <div className="nav-group-label">{brandShort} · Requirements</div>
           {REQ_NAV.map((n) => matches(n.label) && <NavItem key={n.key} item={n} active={page === n.key} onClick={() => goPage(n.key)} />)}
         </div>
       </div>

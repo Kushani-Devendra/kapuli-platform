@@ -3,8 +3,8 @@ import { useApp } from '../context/AppContext';
 const EMAILS = [
   { id: 'welcome', name: 'Booking confirmation', trigger: 'Deposit paid', appliesTo: 'All bookings' },
   { id: 'balance-reminder', name: 'Balance due reminder', trigger: 'Balance deadline approaching', appliesTo: 'All bookings' },
-  { id: 'waitlist', name: 'Waitlist spot available', trigger: 'A spot opens on a waitlisted departure', appliesTo: 'Waitlist entries' },
-  { id: 'pretrip', name: 'Pre-trip requirement reminder', trigger: 'Reminder schedule (per trip/departure)', appliesTo: 'Trip requirements' },
+  { id: 'waitlist', name: 'Waitlist spot available', trigger: 'Spot opens on waitlist', appliesTo: 'Waitlist entries' },
+  { id: 'pretrip', name: 'Pre-trip requirement reminder', trigger: 'Scheduled reminder', appliesTo: 'Trip requirements' },
   { id: 'cancellation', name: 'Cancellation confirmation', trigger: 'Booking cancelled', appliesTo: 'All bookings' },
   { id: 'completed', name: 'Trip complete / credit issued', trigger: 'Departure marked Completed', appliesTo: 'Loyalty credits' },
 ];

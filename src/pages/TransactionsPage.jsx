@@ -23,7 +23,7 @@ export default function TransactionsPage() {
     <section className="page active">
       <div className="page-eyebrow">{brand.label}</div>
       <h1 className="page-title">Transactions</h1>
-      <div className="section-caption" style={{ marginTop: -14 }}>All payment activity for this brand. Manage Stripe under Settings → Payments.</div>
+      <div className="section-caption" style={{ marginTop: -14 }}>All payment activity for this brand.</div>
       <div className="filter-row">
         <SearchPill value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder="Search guest, trip, or booking ref" width={260} />
         <select className="pill-select" value={typeFilter} onChange={(e) => { setTypeFilter(e.target.value); setPage(1); }}>
